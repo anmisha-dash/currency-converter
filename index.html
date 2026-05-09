@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Currency Converter</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="page">
+    <h1 class="heading">Currency Converter</h1>
+    <p class="subheading">Live exchange rates — no API key needed</p>
+
+    <div class="card">
+
+      <!-- amount input -->
+      <div class="field">
+        <label>Amount</label>
+        <input type="number" id="amount" value="1"
+          placeholder="Enter amount" oninput="convert()" />
+      </div>
+
+      <!-- from / to -->
+      <div class="currency-row">
+        <div class="currency-select">
+          <label>From</label>
+          <select id="fromCurrency" onchange="convert()"></select>
+        </div>
+
+        <button class="swap-btn" onclick="swapCurrencies()">⇄</button>
+
+        <div class="currency-select">
+          <label>To</label>
+          <select id="toCurrency" onchange="convert()"></select>
+        </div>
+      </div>
+
+      <!-- result -->
+      <div class="result-box" id="resultBox">
+        <div class="result-main" id="resultMain">Enter amount to convert</div>
+        <div class="result-rate" id="resultRate"></div>
+      </div>
+
+      <!-- quick amounts -->
+      <div class="quick-amounts">
+        <p class="quick-label">Quick amounts</p>
+        <div class="quick-btns">
+          <button onclick="setAmount(100)">100</button>
+          <button onclick="setAmount(500)">500</button>
+          <button onclick="setAmount(1000)">1K</button>
+          <button onclick="setAmount(5000)">5K</button>
+          <button onclick="setAmount(10000)">10K</button>
+        </div>
+      </div>
+
+      <!-- popular pairs -->
+      <div class="pairs-section">
+        <p class="quick-label">Popular pairs</p>
+        <div class="pairs">
+          <button class="pair-btn" onclick="setPair('USD','INR')">USD → INR</button>
+          <button class="pair-btn" onclick="setPair('EUR','INR')">EUR → INR</button>
+          <button class="pair-btn" onclick="setPair('GBP','INR')">GBP → INR</button>
+          <button class="pair-btn" onclick="setPair('USD','EUR')">USD → EUR</button>
+        </div>
+      </div>
+
+      <!-- last updated -->
+      <p class="updated-text" id="updatedText"></p>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
